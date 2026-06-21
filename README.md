@@ -61,14 +61,6 @@ python -m gitbrain.cli index status
 python -m gitbrain.cli ask "What does GitBrain index?"
 ```
 
-## Quick Start
-
-```powershell
-python -m gitbrain.cli repo create C:\path\to\new-knowledge-repo
-python -m gitbrain.cli ingest --text "GitBrain stores durable knowledge in Markdown and answers questions with citations." --title "GitBrain MVP"
-python -m gitbrain.cli ask "What does GitBrain store?"
-```
-
 ## Azure OpenAI Configuration
 
 Store Azure OpenAI settings in `.gitbrain/config.json`:
@@ -92,6 +84,14 @@ python -m gitbrain.cli config set-azure `
   --auth-method "azure_ad" `
   --chat-deployment "<chat-deployment-name>" `
   --embedding-deployment "<embedding-deployment-name>"
+```
+
+## Quick Start
+
+```powershell
+python -m gitbrain.cli repo create C:\path\to\new-knowledge-repo
+python -m gitbrain.cli ingest --text "GitBrain stores durable knowledge in Markdown and answers questions with citations." --title "GitBrain MVP"
+python -m gitbrain.cli ask "What does GitBrain store?"
 ```
 
 ## Knowledge Base Layout
