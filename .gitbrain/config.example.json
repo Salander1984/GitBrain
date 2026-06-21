@@ -1,0 +1,15 @@
+{
+  "repo_root": "C:/path/to/knowledge-repo",
+  "kb_dir": "knowledge",
+  "llm_provider": "azure_openai",
+  "embedding_provider": "azure_openai",
+  "azure_openai": {
+    "auth_method": "api_key",
+    "endpoint": "https://<resource-name>.openai.azure.com",
+    "api_key": "<api-key>",
+    "chat_deployment": "<chat-deployment-name>",
+    "embedding_deployment": "<embedding-deployment-name>",
+    "api_version": "2024-10-21",
+    "timeout_seconds": 120
+  }
+}

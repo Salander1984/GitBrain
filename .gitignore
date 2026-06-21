@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.gitbrain/*
+!.gitbrain/
+!.gitbrain/config.example.json
+tmp-smoke-kb/

@@ -1,0 +1,10 @@
+[project]
+name = "gitbrain"
+version = "0.1.0"
+description = "Frictionless knowledge management into a Git-backed Markdown knowledge base."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+gitbrain = "gitbrain.cli:main"
+gitbrain-mcp = "gitbrain.mcp_server:main"
