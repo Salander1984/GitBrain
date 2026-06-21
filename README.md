@@ -94,6 +94,8 @@ python -m gitbrain.cli ingest --text "GitBrain stores durable knowledge in Markd
 python -m gitbrain.cli ask "What does GitBrain store?"
 ```
 
+For all available CLI commands, see [docs/commands.md](docs/commands.md).
+
 ## Knowledge Base Layout
 
 ```text
@@ -162,121 +164,6 @@ Most tools accept optional `workspace_root`, `repo`, and `kb` arguments. `worksp
 For ingest tools, use `project` when the user says to put content into a project. For example, `project: "GitBrain project"` writes curated notes under `knowledge/areas/projects/gitbrain/`. Use `target_area` only for explicit advanced paths such as `projects/gitbrain`, and use `target_file` only when the exact curated Markdown file is known.
 
 By default, `gitbrain_edit` previews planned edits. Set `apply` to `true` only when the agent should write Markdown changes.
-
-## Commands
-
-Show the configured knowledge repository:
-
-```powershell
-python -m gitbrain.cli config show
-```
-
-Show only the configured knowledge repository:
-
-```powershell
-python -m gitbrain.cli repo show
-```
-
-Use an existing local Git repository:
-
-```powershell
-python -m gitbrain.cli repo use C:\path\to\existing-knowledge-repo
-```
-
-Create a new local Git repository:
-
-```powershell
-python -m gitbrain.cli repo create C:\path\to\new-knowledge-repo
-```
-
-Any command can override the configured repository for one run:
-
-```powershell
-python -m gitbrain.cli --repo C:\path\to\another-repo --kb knowledge ask "What do we know?"
-```
-
-Ingest pasted text:
-
-```powershell
-python -m gitbrain.cli ingest --text "Your paragraph here" --title "Optional title"
-```
-
-Force the curated note into a specific area folder:
-
-```powershell
-python -m gitbrain.cli ingest --file "C:\path\to\notes.md" --title "Roadmap Notes" --target-area "projects/gitbrain"
-```
-
-Force the curated content into a specific file. If the file exists, GitBrain appends an update section; otherwise it creates the file:
-
-```powershell
-python -m gitbrain.cli ingest --file "C:\path\to\notes.md" --title "Roadmap Notes" --target-file "areas/projects/gitbrain-roadmap.md"
-```
-
-Use Azure OpenAI chat for organization but skip embeddings during indexing:
-
-```powershell
-python -m gitbrain.cli ingest --file "C:\path\to\notes.md" --title "Optional title" --no-embeddings
-```
-
-By default, ingest returns after Markdown files are written and committed, then continues chunk indexing and embeddings in a background job. To wait for indexing before returning:
-
-```powershell
-python -m gitbrain.cli ingest --file "C:\path\to\notes.md" --title "Optional title" --sync-index
-```
-
-Preview the planned update without writing source or curated files:
-
-```powershell
-python -m gitbrain.cli ingest --text "Your paragraph here" --title "Optional title" --review
-```
-
-Ingest a local Markdown or text file:
-
-```powershell
-python -m gitbrain.cli ingest --file notes.md --title "Design Notes"
-```
-
-Ingest a web page:
-
-```powershell
-python -m gitbrain.cli ingest --url https://example.com/article --title "Article title"
-```
-
-Ask a question:
-
-```powershell
-python -m gitbrain.cli ask "What decisions have we made about retrieval?"
-```
-
-Preview a natural-language edit plan without changing files:
-
-```powershell
-python -m gitbrain.cli edit "Remove the outdated synchronous embedding notes from the GitBrain architecture page"
-```
-
-Apply the natural-language edit after reviewing the plan:
-
-```powershell
-python -m gitbrain.cli edit "Rename the old GitBrain roadmap note to current roadmap" --apply
-```
-
-Natural-language edits can append a section, update a section, remove a section, remove a file, rename a file, or move a file. If the request is ambiguous, GitBrain prints the clarification reason and does not write files.
-
-Inspect or repair the local retrieval index:
-
-```powershell
-python -m gitbrain.cli index status
-python -m gitbrain.cli index rebuild
-python -m gitbrain.cli index rebuild --no-embeddings
-python -m gitbrain.cli index jobs
-```
-
-Use keyword chunk retrieval without embeddings:
-
-```powershell
-python -m gitbrain.cli ask "What decisions have we made about retrieval?" --no-embeddings
-```
 
 ## How It Works
 
