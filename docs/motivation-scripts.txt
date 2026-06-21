@@ -1,9 +1,0 @@
-Have you ever started a new project and immediately got flooded with information? Your manager sends documents, teammates share wiki pages, you find useful links, and then there are meeting notes, emails, and chat threads.
-
-At first, you save everything into a read-later list. But the list only gets longer. Then someone asks a question, and you know the perfect document exists somewhere, but you cannot find it.
-
-The same thing happens with AI agents. Before they can help, you still need to collect context, summarize decisions, and explain what changed.
-
-I used to love well-maintained project documents: clear structure, latest decisions, useful references, and enough context to understand a project from top to bottom. But documents like that take real effort to maintain, and AI is making the information flood even larger.
-
-GitBrain is built around a simple idea: use AI to organize the chaos created by AI. It preserves sources, reorganizes details into readable Markdown, keeps the result in Git, and gives both humans and agents a grounded project memory with citations.
